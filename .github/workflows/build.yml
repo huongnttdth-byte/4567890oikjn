@@ -7,22 +7,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: android-build-${{ github.repository }}
-  cancel-in-progress: false
-
 jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Build Unity Android APK
+      - name: Build Android APK
         uses: game-ci/unity-builder@v6.0.0
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -30,6 +26,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
+          cliVersion: v0.1.78
           projectPath: .
           unityVersion: 6000.0.23f1
           targetPlatform: Android
