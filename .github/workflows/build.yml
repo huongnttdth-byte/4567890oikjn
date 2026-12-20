@@ -32,8 +32,8 @@ jobs:
           python3 -m json.tool Packages/manifest.json >/dev/null
           settings=ProjectSettings/ProjectSettings.asset
           if [[ ! -s "$settings" ]]; then
-            cat > "$settings" <<'UNITY_SETTINGS'
-          %YAML 1.1
-          %TAG !u! tag:unity3d.com,2011:
-          --- !u!129 &1
-          PlayerSettings:
+            printf '%s\n' \
+              '%YAML 1.1' \
+              '%TAG !u! tag:unity3d.com,2011:' \
+              '--- !u!129 &1' \
+              'PlayerSettings:' \
