@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -7,43 +6,34 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: cuuthien-android-${{ github.repository }}
+  cancel-in-progress: false
+
 jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Build Android APK
-        uses: game-ci/unity-builder@v6.0.0
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-        with:
-          cliVersion: v0.1.78
-          projectPath: .
-          unityVersion: 6000.0.23f1
-          targetPlatform: Android
-          buildMethod: CuuThien.CIBuild.Run
-          buildsPath: Builds
-          androidExportType: androidPackage
-          versioning: None
-
-      - name: Verify APK
+      - name: Validate and prepare Unity project
+        shell: bash
         run: |
-          test -s Builds/Android/CuuThien.apk
-          unzip -tq Builds/Android/CuuThien.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: CuuThien-Android-APK
-          path: Builds/Android/CuuThien.apk
-          if-no-files-found: error
-          retention-days: 7
+          set -euo pipefail
+          for file in ProjectSettings/ProjectVersion.txt Packages/manifest.json Assets/Editor/CIBuild.cs Assets/Editor/ProjectSetup.cs; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Missing $file. Upload Unity project folders at repository root."
+              exit 1
+            fi
+          done
+          grep -Eq '^m_EditorVersion: 6000\.0\.23f1[[:space:]]*$' ProjectSettings/ProjectVersion.txt
+          python3 -m json.tool Packages/manifest.json >/dev/null
+          settings=ProjectSettings/ProjectSettings.asset
+          if [[ ! -s "$settings" ]]; then
+            cat > "$settings" <<'UNITY_SETTINGS'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
