@@ -1,4 +1,5 @@
-name: Build Android APK
+
+name: Build Android APK v3
 
 on:
   workflow_dispatch:
@@ -6,34 +7,58 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: cuuthien-android-${{ github.repository }}
-  cancel-in-progress: false
-
 jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Validate and prepare Unity project
-        shell: bash
-        run: |
-          set -euo pipefail
-          for file in ProjectSettings/ProjectVersion.txt Packages/manifest.json Assets/Editor/CIBuild.cs Assets/Editor/ProjectSetup.cs; do
-            if [[ ! -s "$file" ]]; then
-              echo "::error::Missing $file. Upload Unity project folders at repository root."
-              exit 1
-            fi
-          done
-          grep -Eq '^m_EditorVersion: 6000\.0\.23f1[[:space:]]*$' ProjectSettings/ProjectVersion.txt
-          python3 -m json.tool Packages/manifest.json >/dev/null
-          settings=ProjectSettings/ProjectSettings.asset
-          if [[ ! -s "$settings" ]]; then
-            printf '%s\n' \
-              '%YAML 1.1' \
-              '%TAG !u! tag:unity3d.com,2011:' \
-              '--- !u!129 &1' \
-              'PlayerSettings:' \
+      - name: Check Unity project files
+        run: test -s ProjectSettings/ProjectVersion.txt && test -s Assets/Editor/CIBuild.cs && test -s Assets/Editor/ProjectSetup.cs && test -s Packages/manifest.json
+
+      - name: Check Unity version
+        run: "grep -F 'm_EditorVersion: 6000.0.23f1' ProjectSettings/ProjectVersion.txt"
+
+      - name: Check Android SDK settings
+        run: "grep -F 'AndroidTargetSdkVersion: 35' ProjectSettings/ProjectSettings.asset"
+
+      - name: Check package manifest
+        run: python3 -m json.tool Packages/manifest.json
+
+      - name: Build Unity Android APK
+        uses: game-ci/unity-builder@v6.0.0
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          cliVersion: v0.1.78
+          projectPath: .
+          unityVersion: auto
+          targetPlatform: Android
+          androidTargetSdkVersion: '35'
+          androidExportType: androidPackage
+          buildMethod: CuuThien.CIBuild.Run
+          manualExit: true
+          buildName: CuuThien
+          buildsPath: Builds
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Verify APK archive
+        run: unzip -tq Builds/Android/CuuThien.apk
+
+      - name: Verify APK ARM64 library
+        run: unzip -Z1 Builds/Android/CuuThien.apk | grep -x lib/arm64-v8a/libunity.so
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CuuThien-Android-APK
+          path: Builds/Android/CuuThien.apk
+          if-no-files-found: error
+          retention-days: 7
