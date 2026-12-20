@@ -1,0 +1,21 @@
+using UnityEngine;
+using System;
+using System.IO;
+namespace CuuThien {
+ [Serializable] public class SaveData {public int version=1,step,qiCrystals,xp,stones,realm,weapon,gate,kills,quality=2;public int skyLoot; public bool skyBossDead,basicWingSelected;public bool sword=true,wings,bossUnlocked,bossDead,chest,teleported;public float x=0,y=2,z=-18;public float hp=100,qi=100;public bool[] collected=new bool[5];}
+ public static class SaveLoadSystem {
+ static string Pathname=>Path.Combine(Application.persistentDataPath,"cuuthien-v1.json");
+ public static SaveData Load(){foreach(var p in new[]{Pathname,Pathname+".bak"}){try{if(File.Exists(p)){var d=JsonUtility.FromJson<SaveData>(File.ReadAllText(p));if(d!=null&&d.version==1&&d.step>=0&&d.step<=10&&d.realm>=0&&d.realm<=6&&d.collected!=null&&d.collected.Length==5){d.sword=true;d.gate=Mathf.Clamp(d.gate,0,3);d.quality=Mathf.Clamp(d.quality,0,3);return d;}}}catch(Exception e){Debug.LogWarning("Save load: "+e.Message);}}return new SaveData();}
+ public static bool Save(SaveData d){try{var p=Pathname;Directory.CreateDirectory(Application.persistentDataPath);File.WriteAllText(p+".tmp",JsonUtility.ToJson(d,true));if(File.Exists(p)){File.Copy(p,p+".bak",true);File.Delete(p);}File.Move(p+".tmp",p);return true;}catch(Exception e){Debug.LogWarning("Save: "+e.Message);return false;}}
+ public static void Clear(){foreach(var s in new[]{"",".bak",".tmp"})try{File.Delete(Pathname+s);}catch(Exception e){Debug.LogWarning(e.Message);}}
+ }
+ public class TutorialManager {
+ readonly Game g;public TutorialManager(Game game){g=game;}
+ public static readonly string[] Names={"Bước chân vào tiên đạo","Học điều khiển","Thu thập linh khí","Thử kiếm","Ngự kiếm phi hành","Thức tỉnh cánh","Dịch chuyển trận pháp","Hộ Sơn Linh Thú","Khám phá Thanh Vân","Bước vào Vạn Giới","Tân thủ nhập đạo thành công!"};
+ public string Hint(){var d=g.data;var p=g.player;switch(d.step){case 0:return "Đến gần Trưởng lão phía trước, nhấn R hoặc nút Tương tác.";case 1:return "Di chuyển, xoay camera, chạy và nhảy. "+(p.moved?"✓":"○")+" đi  "+(p.looked?"✓":"○")+" nhìn  "+(p.ran?"✓":"○")+" chạy  "+(p.jumped?"✓":"○")+" nhảy";case 2:return "Thu thập 3 linh khí trên sân ("+d.qiCrystals+"/3), mở Tu luyện và đột phá.";case 3:return "Đánh hình nhân, thi triển kỹ năng và né đòn. Đòn thường: "+g.attacks+" | kỹ năng: "+g.skills+" | né: "+p.dodged;case 4:return (g.input.Mobile?"Dùng joystick để bay; vuốt camera ngẩng/cúi để đổi độ cao, hoặc giữ Lên/Xuống. ":"")+"Phi kiếm đã có từ đầu. Triệu hồi kiếm, tăng độ cao, tăng tốc, bay qua 3 vòng ("+d.gate+"/3), sau đó thu kiếm và tiếp đất.";case 5:return "Đã mở Long Phượng Thiên Dực! Nhấn G / Cánh, bay lên rồi thu cánh và tiếp đất. Có thể đổi cánh trong Túi đồ.";case 6:return "Nhấn T / Dịch chuyển để tới trận pháp.";case 7:return "Đến đấu trường phía đông bắc; tránh vòng đỏ và đánh bại Hộ Sơn Linh Thú.";case 8:return "Mở Bản đồ; tìm rương bí mật ở phía tây nam (-48, -36).";case 9:return "Tương tác với Trưởng lão Thanh Vân để kết thúc hướng dẫn.";default:return "Farm quái tại 8 bãi, tu luyện Hóa Giới rồi độ kiếp ở Đài Độ Kiếp để thăng thiên.";}}
+ public void Tick(){var d=g.data;var p=g.player;switch(d.step){case 1:if(p.moved&&p.looked&&p.jumped&&p.ran)Next();break;case 2:if(d.qiCrystals>=3&&d.realm>=1)Next();break;case 3:if(g.attacks>=2&&g.skills>=1&&p.dodged&&g.dummy.dead)Next();break;case 4:if(d.gate>=3&&p.boosted&&p.rose&&p.turned&&p.flight==0&&p.OnGround)Next();break;case 5:if(g.wingUsed&&p.flight==0&&p.OnGround)Next();break;case 6:if(d.teleported)Next();break;case 7:if(d.bossDead)Next();break;case 8:if(d.chest&&g.mapViewed)Next();break;}}
+ public void Interact(){if(g.data.step==0||g.data.step==9){if(Vector3.Distance(g.player.transform.position,World.Elder)<7){g.Note(g.data.step==0?"Trưởng lão: Hãy học điều khiển linh lực và bảo vệ Thanh Vân.":"Trưởng lão: Từ nay, thiên địa rộng mở trước mắt con.");Next();}else g.Note("Hãy đến gần Trưởng lão.");}}
+ public void Next(){var d=g.data;if(d.step>=10)return;d.step++;if(d.step>=4)d.sword=true;if(d.step>=5)d.wings=true;if(d.step>=7)d.bossUnlocked=true;g.Note(Names[d.step]);g.audio.Play(1);g.Save(false);}
+ public void Skip(){if(g.data.step==2&&g.data.realm==0){g.data.realm=1;g.data.xp=Mathf.Max(0,g.data.xp-30);g.player.hp=g.player.MaxHP;g.player.qi=g.player.MaxQi;}Next();}
+ }
+}

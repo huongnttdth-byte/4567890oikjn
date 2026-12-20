@@ -1,0 +1,1 @@
+PASS: kiểm tra cân bằng dấu ngoặc C# sau loại chuỗi/comment; 8 vùng × 6 slot; các điểm nối gameplay, save và độ kiếp hiện diện. Không phải kiểm thử biên dịch hoặc runtime.
