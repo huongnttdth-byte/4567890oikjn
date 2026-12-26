@@ -1,39 +1,48 @@
-name: Build Android APK
 
-on:
-  workflow_dispatch:
+name: Build Android APK v4
+
+on: workflow_dispatch
 
 permissions:
   contents: read
 
 jobs:
   android:
-    name: Build Unity Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check required Unity project files
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s ProjectSettings/ProjectVersion.txt
-          test -s Assets/Editor/CIBuild.cs
-          test -s Assets/Editor/ProjectSetup.cs
-          test -s Packages/manifest.json
-          test -s ProjectSettings/ProjectSettings.asset
+      - name: Check project
+        run: test -s ProjectSettings/ProjectSettings.asset && test -s ProjectSettings/ProjectVersion.txt && test -s Assets/Editor/CIBuild.cs && test -s Assets/Editor/ProjectSetup.cs && python3 -m json.tool Packages/manifest.json > /dev/null
 
-      - name: Check Unity version
-        shell: bash
-        run: |
-          grep -F 'm_EditorVersion: 6000.0.23f1' ProjectSettings/ProjectVersion.txt
+      - name: Build APK
+        uses: game-ci/unity-builder@v6.0.0
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          cliVersion: 'v0.1.78'
+          projectPath: '.'
+          unityVersion: 'auto'
+          targetPlatform: Android
+          androidTargetSdkVersion: '35'
+          androidExportType: androidPackage
+          buildMethod: CuuThien.CIBuild.Run
+          manualExit: 'true'
+          buildName: CuuThien
+          buildsPath: Builds
+          versioning: None
 
-      - name: Check Android SDK target
-        shell: bash
-        run: |
-          grep -F 'AndroidTargetSdkVersion: 35' ProjectSettings/ProjectSettings.asset
+      - name: Check APK
+        run: unzip -tq Builds/Android/CuuThien.apk && unzip -Z1 Builds/Android/CuuThien.apk | grep -x lib/arm64-v8a/libunity.so
 
-      - name: Validate package manifest
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CuuThien-Android-APK
+          path: Builds/Android/CuuThien.apk
+          if-no-files-found: error
+          retention-days: 7
