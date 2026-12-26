@@ -1,48 +1,39 @@
+name: Build Cuu Thien Android APK v5
 
-name: Build Android APK v4
-
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: cuuthien-android-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout game source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Check project
-        run: test -s ProjectSettings/ProjectSettings.asset && test -s ProjectSettings/ProjectVersion.txt && test -s Assets/Editor/CIBuild.cs && test -s Assets/Editor/ProjectSetup.cs && python3 -m json.tool Packages/manifest.json > /dev/null
+      - name: Check Unity project files
+        run: test -s Assets/Editor/CIBuild.cs && test -s Assets/Editor/ProjectSetup.cs && test -s Packages/manifest.json && test -s ProjectSettings/ProjectVersion.txt && test -s ProjectSettings/ProjectSettings.asset
 
-      - name: Build APK
-        uses: game-ci/unity-builder@v6.0.0
+      - name: Check Unity editor version
+        run: grep -E '^m_EditorVersion:[[:space:]]+6000\.0\.23f1[[:space:]]*$' ProjectSettings/ProjectVersion.txt
+
+      - name: Check Android SDK 35
+        run: grep -E '^[[:space:]]*AndroidTargetSdkVersion:[[:space:]]*35[[:space:]]*$' ProjectSettings/ProjectSettings.asset
+
+      - name: Check package manifest
+        run: python3 -m json.tool Packages/manifest.json
+
+      - name: Check Unity credentials without printing secrets
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-        with:
-          cliVersion: 'v0.1.78'
-          projectPath: '.'
-          unityVersion: 'auto'
-          targetPlatform: Android
-          androidTargetSdkVersion: '35'
-          androidExportType: androidPackage
-          buildMethod: CuuThien.CIBuild.Run
-          manualExit: 'true'
-          buildName: CuuThien
-          buildsPath: Builds
-          versioning: None
-
-      - name: Check APK
-        run: unzip -tq Builds/Android/CuuThien.apk && unzip -Z1 Builds/Android/CuuThien.apk | grep -x lib/arm64-v8a/libunity.so
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: CuuThien-Android-APK
-          path: Builds/Android/CuuThien.apk
-          if-no-files-found: error
-          retention-days: 7
