@@ -1,0 +1,1 @@
+Prototype 0.3: kiểm tra cân bằng dấu ngoặc mã C#/shader bằng script lexical, giá trị độ rộng lông hữu hạn, tệp shader tồn tại và tham chiếu module/lựa chọn cánh. Không phải kiểm thử Unity hoặc xác nhận build.
