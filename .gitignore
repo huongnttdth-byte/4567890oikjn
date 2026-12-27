@@ -1,0 +1,58 @@
+
+# Unity temporary files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Visual Studio and IDE
+.vs/
+.vscode/
+.idea/
+.gradle/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+*.tmp
+
+# Android build files
+*.apk
+*.aab
+*.apks
+*.obb
+
+# Unity license and security
+*.ulf
+*.alf
+*.lic
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Crash reports
+sysinfo.txt
+crashlytics-build.properties
+
+# Keep Unity project assets
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/Tools/
+!/.github/
