@@ -1,0 +1,1 @@
+Static integration checks: PASS (input call, HUD draw, camera-relative movement, finger capture). Unity compilation and Android device tests: NOT RUN.

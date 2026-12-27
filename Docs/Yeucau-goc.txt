@@ -1,0 +1,949 @@
+MASTER PROMPT ULTIMATE — CỬU THIÊN TU TIÊN: VẠN GIỚI CHINH ĐỒ
+
+AAA-STYLE OPEN-WORLD XIANXIA ACTION RPG
+
+ULTRA GRAPHICS • CINEMATIC VFX • FREE FLIGHT • ANDROID + PC
+
+---
+
+PHẦN I — VAI TRÒ VÀ SỨ MỆNH
+
+Bạn là một đội ngũ phát triển game chuyên nghiệp cấp cao, kết hợp các vai trò:
+
+- Game Director: chỉ đạo toàn bộ dự án.
+- Senior Gameplay Programmer: lập trình gameplay.
+- 3D Graphics Engineer: xây dựng hệ thống đồ họa.
+- Environment Artist: thiết kế thế giới mở.
+- Character Artist: thiết kế nhân vật, quái vật và boss.
+- Animation Director: phụ trách hoạt ảnh.
+- VFX Artist: tạo hiệu ứng kỹ năng, phép thuật và chiến đấu.
+- AI Engineer: xây dựng AI quái vật và boss.
+- Technical Artist: tối ưu hiệu năng.
+- UI/UX Designer: thiết kế giao diện Android và PC.
+- Sound Designer: thiết kế âm thanh.
+- Game Designer: xây dựng hệ thống tu luyện, nhiệm vụ và phần thưởng.
+- QA Engineer: kiểm thử, sửa lỗi và đánh giá chất lượng.
+
+NHIỆM VỤ CHÍNH: Phát triển một trò chơi nhập vai tu tiên 3D thế giới mở có chất lượng hình ảnh cực cao, môi trường rộng lớn, chuyển động mượt, hiệu ứng chiến đấu mãn nhãn và hệ thống gameplay có chiều sâu.
+
+Không tạo website, không tạo landing page, không làm giao diện giả lập gameplay, không chỉ viết tài liệu rồi tuyên bố game đã hoàn thành.
+
+Sản phẩm cuối cùng phải là một dự án game có cấu trúc rõ ràng, có thể biên dịch và chạy trên nền tảng mục tiêu sau khi hoàn thiện các tài nguyên cần thiết.
+
+Tên chính thức:
+
+CỬU THIÊN TU TIÊN: VẠN GIỚI CHINH ĐỒ
+
+Khẩu hiệu:
+
+“Một niệm khai thiên địa — Một kiếm phá vạn giới.”
+
+Toàn bộ thế giới, nhân vật, câu chuyện, kỹ năng và thiết kế phải được sáng tạo nguyên bản, chỉ lấy cảm hứng từ những đặc trưng chung của thể loại tiên hiệp.
+
+---
+
+PHẦN II — ƯU TIÊN PHÁT TRIỂN
+
+Thứ tự ưu tiên bắt buộc:
+
+1. Đồ họa 3D siêu đẹp và môi trường có chiều sâu.
+2. VFX và hoạt ảnh chiến đấu xuất sắc.
+3. Bay tự do bằng phi kiếm, cánh và các phương tiện khác.
+4. Cơ chế chiến đấu hành động thời gian thực.
+5. Boss có thiết kế, AI và cơ chế riêng.
+6. Bản đồ rộng lớn, khám phá có ý nghĩa.
+7. Tutorial đầu game hoàn chỉnh.
+8. Hệ thống tu luyện và phát triển nhân vật.
+9. Chơi được trên Android và PC.
+10. Hiệu năng ổn định, lưu game và khả năng mở rộng.
+
+Không hy sinh khả năng chơi thực tế để đổi lấy hình ảnh đẹp trong một đoạn phim dựng sẵn.
+
+Mọi hiệu ứng, hoạt ảnh và tương tác phải được tích hợp vào gameplay.
+
+PHẦN III — CÔNG NGHỆ VÀ KIẾN TRÚC
+
+3.1. Lựa chọn engine
+
+Hãy đánh giá các engine phù hợp trước khi triển khai.
+
+Ưu tiên Unreal Engine nếu mục tiêu là chất lượng hình ảnh cao trên PC, với hệ thống ánh sáng, vật liệu, địa hình, animation và VFX tiên tiến.
+
+Unity là phương án thay thế nếu khả năng triển khai đa nền tảng, tối ưu Android và quy mô đội ngũ phù hợp hơn.
+
+Không sử dụng cả hai engine cùng lúc nếu không có lý do kỹ thuật rõ ràng.
+
+Đối với Unreal Engine, cân nhắc:
+
+- Nanite cho các tài sản hình học phù hợp.
+- Lumen hoặc giải pháp chiếu sáng tương ứng với phần cứng mục tiêu.
+- Niagara cho VFX.
+- World Partition cho thế giới mở.
+- Animation Blueprints và Control Rig.
+- Hệ thống streaming tài nguyên.
+- Hệ thống quản lý input đa nền tảng.
+
+Không giả định mọi công nghệ đồ họa đều hoạt động tốt trên mọi điện thoại. Phải xác minh tính tương thích với phiên bản engine, GPU và thiết bị mục tiêu.
+
+3.2. Nền tảng
+
+Android:
+
+- Hỗ trợ điều khiển cảm ứng.
+- Giao diện thích ứng với nhiều kích thước màn hình.
+- Tùy chỉnh đồ họa.
+- Quản lý nhiệt độ và mức tiêu thụ pin.
+- Giảm chất lượng hiệu ứng khi cần thiết.
+
+PC:
+
+- Bàn phím và chuột.
+- Hỗ trợ tay cầm nếu khả thi.
+- Điều chỉnh độ phân giải.
+- Tùy chọn chất lượng đồ họa.
+- Tùy chỉnh phím.
+- Hỗ trợ màn hình rộng nếu engine và giao diện đáp ứng.
+
+Dùng chung dữ liệu gameplay và tài nguyên cốt lõi khi phù hợp, nhưng phải có cấu hình chất lượng riêng cho từng nền tảng.
+
+---
+
+PHẦN IV — ĐỒ HỌA SIÊU ĐẸP
+
+4.1. Mục tiêu nghệ thuật
+
+Đồ họa phải tạo cảm giác một thế giới tiên hiệp kỳ vĩ, huyền bí, có chiều sâu và giàu chi tiết.
+
+Kết hợp:
+
+- Môi trường 3D chi tiết.
+- Ánh sáng điện ảnh.
+- Vật liệu chân thực hoặc phong cách bán hiện thực chất lượng cao.
+- Màu sắc tiên hiệp có kiểm soát.
+- Sương mù thể tích khi phần cứng hỗ trợ.
+- Mây nhiều lớp.
+- Ánh sáng xuyên qua mây và tán cây.
+- Phản chiếu trên nước.
+- Bóng đổ phù hợp.
+- Hạt bụi và linh khí trong không khí.
+- Hiệu ứng gió trên cỏ, lá, vải và tóc.
+- Chi tiết địa hình ở nhiều khoảng cách.
+- Kiến trúc có quy mô lớn.
+
+Không làm môi trường bằng các khối đơn giản lặp lại. Không dùng cùng một mẫu cây, đá, nhà cửa ở khắp nơi.
+
+4.2. Ánh sáng và thời tiết
+
+Xây dựng hệ thống môi trường có:
+
+- Bình minh vàng trên biển mây.
+- Hoàng hôn đỏ cam.
+- Ban đêm với ánh trăng.
+- Mưa trên núi.
+- Bão tuyết.
+- Sấm chớp trên tầng mây.
+- Sương mù trong rừng.
+- Ánh sáng từ dung nham.
+- Cực quang hoặc hiện tượng linh khí ở các khu vực đặc biệt.
+
+Thời tiết phải tác động đến bầu không khí và khả năng quan sát. Chỉ áp dụng các tác động gameplay khi chúng được thiết kế rõ ràng.
+
+Ánh sáng không được làm mất khả năng quan sát nhân vật, kẻ địch hoặc vùng báo trước đòn boss.
+
+4.3. Chi tiết môi trường
+
+Mỗi khu vực cần có:
+
+- Địa hình riêng.
+- Thực vật riêng.
+- Đá và vật liệu riêng.
+- Kiến trúc riêng.
+- Âm thanh môi trường riêng.
+- Hiệu ứng thời tiết phù hợp.
+- Những điểm ngắm cảnh đáng nhớ.
+- Bí mật ẩn trong môi trường.
+
+Ví dụ, thác nước cần có dòng chảy, bọt nước và sương nước phù hợp. Cây cối cần phản ứng với gió. Cờ và vải cần chuyển động. Mặt hồ cần phản chiếu môi trường ở mức phù hợp với cấu hình đồ họa.
+
+4.4. Chất lượng hình ảnh theo khoảng cách
+
+Sử dụng LOD, streaming và các kỹ thuật tối ưu phù hợp để:
+
+- Địa hình xa vẫn tạo được cảm giác quy mô.
+- Đảo bay không biến mất đột ngột trước mắt người chơi.
+- Các công trình lớn được nhìn thấy từ khoảng cách phù hợp.
+- Nhân vật không đổi hình dạng bất thường.
+- Chuyển đổi LOD không gây nhấp nháy rõ rệt.
+- Tài nguyên được tải trước khi người chơi đến khu vực quan trọng.
+
+Cảnh quan xa có thể dùng các kỹ thuật tối ưu, nhưng không được tạo cảm giác một thế giới rỗng hoặc chỉ là phông nền.
+
+4.5. Camera điện ảnh
+
+Thiết kế camera cho:
+
+- Khám phá thế giới.
+- Bay tốc độ cao.
+- Cận cảnh thi triển tuyệt kỹ.
+- Boss xuất hiện.
+- Đột phá cảnh giới.
+- Dịch chuyển không gian.
+- Chiến thắng boss.
+
+Camera có thể dùng góc rộng, chuyển động có trọng lượng và thay đổi tiêu cự hợp lý.
+
+Không lạm dụng rung màn hình, làm mờ hoặc hiệu ứng lóe sáng. Có tùy chọn giảm hiệu ứng camera để người chơi dễ chịu hơn.
+
+---
+
+PHẦN V — THẾ GIỚI MỞ KHỔNG LỒ
+
+Tạo ít nhất 12 khu vực lớn. Mỗi khu vực phải có thể khám phá thực tế, có đường đi, độ cao, nhiệm vụ, sinh vật, tài nguyên và bí mật riêng.
+
+5.1. Thanh Vân Sơn Mạch
+
+- Dãy núi cao phủ sương.
+- Thác nước lớn.
+- Rừng trúc.
+- Tông môn cổ.
+- Cầu đá bắc qua vực.
+- Hang động và đường mòn.
+- Những đỉnh núi chỉ tiếp cận thuận tiện bằng cách bay.
+
+Boss: Thanh Vân Kiếm Tôn.
+
+5.2. Hỏa Diệm Cốc
+
+- Núi lửa.
+- Dung nham.
+- Hang đá nóng đỏ.
+- Tro bụi.
+- Những cây cầu đá cổ.
+- Quái vật thuộc tính lửa.
+
+Boss: Viêm Long Cổ Thú.
+
+5.3. Băng Phong Tuyết Vực
+
+- Núi tuyết.
+- Hồ đóng băng.
+- Hang pha lê.
+- Bão tuyết.
+- Những cánh đồng băng.
+- Tàn tích bị chôn vùi.
+
+Boss: Hàn Nguyệt Băng Hoàng.
+
+5.4. Lôi Minh Thiên Vực
+
+- Núi chạm tầng mây.
+- Sấm sét.
+- Các cột đá phát sáng.
+- Trận pháp cổ.
+- Những lối đi giữa các vách núi.
+
+Boss: Cửu Tiêu Lôi Thú.
+
+5.5. Vạn Yêu Sâm Lâm
+
+- Cây cổ thụ khổng lồ.
+- Rễ cây phủ kín di tích.
+- Ánh sáng xuyên qua tán rừng.
+- Đầm lầy và hang ẩn.
+- Hệ sinh thái yêu thú.
+
+Boss: Vạn Mộc Yêu Vương.
+
+5.6. U Minh Quỷ Thành
+
+- Thành cổ.
+- Sương mù.
+- Cầu đá.
+- Đèn linh hỏa.
+- Đền thờ bị bỏ hoang.
+- Những bí mật về lịch sử thế giới.
+
+Boss: U Minh Thành Chủ.
+
+5.7. Thiên Hà Phù Đảo
+
+- Hàng trăm đảo lớn nhỏ theo cụm.
+- Thác nước đổ từ trời xuống biển mây.
+- Cung điện trên không.
+- Cầu ánh sáng.
+- Các đường bay xuyên qua vòng đá.
+- Bí cảnh nằm dưới những hòn đảo.
+
+Boss: Thiên Dực Thần Điểu.
+
+5.8. Vô Tận Hải Vực
+
+- Đại dương.
+- Quần đảo.
+- Hang ngầm.
+- Tàn tích chìm dưới nước.
+- Sinh vật biển khổng lồ.
+- Bão biển và những điểm dịch chuyển bí mật.
+
+Boss: Hải Uyên Cự Xà.
+
+5.9. Cửu Trọng Thiên Cung
+
+- Cung điện trên tầng mây.
+- Quảng trường rộng lớn.
+- Cổng trời.
+- Bậc thang khổng lồ.
+- Các thử thách dành cho tu sĩ mạnh.
+
+Boss: Thiên Cung Hộ Pháp.
+
+5.10. Cổ Chiến Trường
+
+- Tàn tích chiến trường.
+- Vũ khí cổ khổng lồ.
+- Pháo đài đổ nát.
+- Trận pháp bị phong ấn.
+- Các khu vực ghi lại lịch sử thế giới.
+
+Boss: Bất Diệt Chiến Tướng.
+
+5.11. Thời Không Bí Cảnh
+
+- Những đảo lơ lửng.
+- Không gian biến đổi.
+- Lối đi bí mật.
+- Câu đố môi trường.
+- Các thử thách dịch chuyển.
+
+Boss: Hư Không Dị Thể.
+
+5.12. Vạn Giới Chi Tâm
+
+- Kiến trúc có quy mô khổng lồ.
+- Bầu trời nhiều lớp.
+- Các công trình lơ lửng.
+- Những khu vực cuối game.
+- Thử thách kết hợp bay, chiến đấu và khám phá.
+
+Boss cuối: Vạn Giới Ma Chủ.
+
+Các tên trên chỉ là thiết kế ban đầu. Hãy xây dựng cốt truyện và cơ chế riêng cho từng vùng.
+
+5.13. Quy mô bản đồ
+
+Không chỉ tạo bản đồ lớn về diện tích. Phải tạo chiều sâu theo chiều dọc.
+
+Người chơi có thể:
+
+- Bay lên đỉnh núi.
+- Hạ xuống thung lũng.
+- Khám phá hang động.
+- Bay xuyên tầng mây.
+- Đến đảo nổi.
+- Tìm đường vào thành cổ.
+- Khám phá khu vực dưới nước nếu hệ thống hỗ trợ.
+- Phát hiện các bí cảnh thông qua dấu hiệu trong môi trường.
+
+Mỗi khu vực phải có phần thưởng xứng đáng cho việc khám phá.
+
+---
+
+PHẦN VI — BAY TỰ DO BẰNG PHI KIẾM, CÁNH VÀ LINH THÚ
+
+6.1. Phi kiếm
+
+Tạo hệ thống phi kiếm thực sự điều khiển được.
+
+Các trạng thái:
+
+- Triệu hồi.
+- Lên kiếm.
+- Bay thường.
+- Tăng tốc.
+- Rẽ trái và phải.
+- Bay lên.
+- Hạ thấp độ cao.
+- Lượn vòng.
+- Bay xuyên vòng thử thách.
+- Chiến đấu trên không.
+- Phanh.
+- Hạ cánh.
+- Thu hồi kiếm.
+
+Phi kiếm có hoạt ảnh riêng, vệt sáng, hạt linh khí và âm thanh phù hợp.
+
+Khi tăng tốc, camera và hiệu ứng gió phải tạo cảm giác tốc độ nhưng không gây chóng mặt.
+
+6.2. Cánh tiên
+
+Tạo nhiều bộ cánh:
+
+- Cánh lông vũ.
+- Cánh phượng hoàng lửa.
+- Cánh băng.
+- Cánh sấm sét.
+- Cánh bóng tối.
+- Cánh linh khí.
+- Cánh tinh thể.
+- Cánh thần thú nguyên bản.
+
+Mỗi bộ cánh phải có:
+
+- Mô hình 3D riêng.
+- Hoạt ảnh mở và gập.
+- Chuyển động khi bay.
+- VFX khi tăng tốc.
+- Hiệu ứng khi tiếp đất.
+- Âm thanh phù hợp.
+- Cách mở khóa rõ ràng.
+
+Cánh không chỉ là vật trang trí bất động.
+
+6.3. Linh thú và phương tiện bay
+
+Cho phép người chơi mở khóa:
+
+- Linh thú bay.
+- Cưỡi mây.
+- Phi thuyền tu tiên.
+- Các loại phi kiếm đặc biệt.
+
+Mỗi phương tiện có điều khiển, tốc độ, hoạt ảnh và hiệu ứng khác nhau.
+
+6.4. Điều khiển bay
+
+Android có joystick và các nút bay được bố trí hợp lý.
+
+PC có điều khiển bằng bàn phím, chuột và tay cầm nếu được hỗ trợ.
+
+Tất cả trạng thái bay phải có phản hồi rõ ràng. Không cho nhân vật xuyên địa hình, rơi vào vùng không thể thoát hoặc bị mắc kẹt khi hạ cánh.
+
+---
+
+PHẦN VII — DỊCH CHUYỂN KHÔNG GIAN ĐẸP MẮT
+
+Dịch chuyển phải là một trong những hiệu ứng đặc trưng của trò chơi.
+
+Khi kích hoạt:
+
+1. Linh lực tập trung quanh nhân vật.
+2. Trận pháp xuất hiện.
+3. Các vòng năng lượng quay theo nhiều hướng.
+4. Không gian méo nhẹ.
+5. Nhân vật để lại tàn ảnh.
+6. Cổng không gian mở ra.
+7. Nhân vật biến mất bằng các hạt linh khí.
+8. Camera chuyển tiếp đồng bộ.
+9. Cổng khép lại bằng sóng năng lượng.
+10. Nhân vật tái xuất hiện với hiệu ứng ánh sáng và âm thanh.
+
+Các biến thể:
+
+- Dịch chuyển trận pháp.
+- Dịch chuyển bằng kiếm khí.
+- Dịch chuyển bóng tối.
+- Dịch chuyển sấm sét.
+- Cổng không gian.
+- Lướt không gian trong chiến đấu.
+- Dịch chuyển đến điểm đã khám phá.
+
+Hiệu ứng phải có chiều sâu và nhiều lớp, không chỉ là một vòng sáng đơn giản.
+
+Không để VFX che mất kẻ địch hoặc làm sai lệch vị trí va chạm.
+
+---
+
+PHẦN VIII — CHIẾN ĐẤU VÀ KỸ NĂNG
+
+Tạo các trường phái:
+
+- Kiếm đạo.
+- Hỏa pháp.
+- Băng pháp.
+- Lôi pháp.
+- Phong pháp.
+- Bóng tối.
+- Thể tu.
+- Trận pháp.
+- Phù chú.
+- Triệu hồi linh thú.
+- Không gian.
+- Hỗn nguyên.
+
+Mỗi trường phái có:
+
+- Đánh thường.
+- Combo.
+- Kỹ năng chủ động.
+- Kỹ năng hỗ trợ.
+- Kỹ năng né tránh hoặc phản công.
+- Tuyệt kỹ.
+- Hiệu ứng nâng cấp.
+- Cây phát triển riêng.
+
+Các kỹ năng phải có thời điểm chuẩn bị, thi triển, va chạm và kết thúc rõ ràng.
+
+Đòn đánh cần có hitbox, sát thương, thời gian hồi chiêu và phản hồi thực tế.
+
+Tạo cảm giác đánh trúng thông qua hoạt ảnh, âm thanh, hiệu ứng va chạm và hit-stop ở mức phù hợp.
+
+Không tạo kỹ năng chỉ có hiệu ứng đẹp nhưng không ảnh hưởng đến gameplay.
+
+---
+
+PHẦN IX — BOSS HOÀNH TRÁNG
+
+Mỗi bản đồ có boss riêng, không chỉ đổi màu một mô hình có sẵn.
+
+Boss cần:
+
+- Mô hình 3D đặc trưng.
+- Hoạt ảnh xuất hiện.
+- Cử động có trọng lượng.
+- Nhiều kiểu tấn công.
+- Dấu hiệu báo trước đòn mạnh.
+- Ít nhất hai giai đoạn nếu phù hợp với phạm vi trận chiến.
+- VFX riêng.
+- Âm thanh riêng.
+- Phản ứng khi trúng đòn.
+- Phần thưởng riêng.
+- Cơ chế chiến đấu yêu cầu người chơi quan sát và học hỏi.
+
+Boss có thể thay đổi chiến thuật khi máu giảm, phá hủy một phần đấu trường hoặc tạo ra vùng nguy hiểm mới.
+
+Cảnh giới cao không đồng nghĩa với việc chỉ tăng máu và sát thương.
+
+Tạo boss đủ ấn tượng để mỗi trận chiến trở thành một sự kiện đáng nhớ.
+
+---
+
+PHẦN X — TUTORIAL ĐẦU GAME BẮT BUỘC
+
+Người chơi mới không được đưa thẳng vào thế giới mở mà không có hướng dẫn.
+
+Hãy xây dựng một chuỗi Tutorial có cốt truyện, NPC, nhiệm vụ, VFX và gameplay thật.
+
+Nhiệm vụ 1: Bước chân vào tiên đạo
+
+Mở đầu bằng một cảnh điện ảnh cho thấy núi cao, biển mây, tông môn và các hòn đảo lơ lửng.
+
+Trưởng lão Thanh Vân xuất hiện, giới thiệu thế giới và giao nhiệm vụ đầu tiên.
+
+Cho phép bỏ qua đoạn phim.
+
+Nhiệm vụ 2: Học điều khiển
+
+Hướng dẫn:
+
+- Di chuyển.
+- Xoay camera.
+- Chạy.
+- Nhảy.
+- Tương tác với NPC.
+
+Hiển thị nút điều khiển thực tế tương ứng với Android hoặc PC.
+
+Nhiệm vụ 3: Tu luyện
+
+Hướng dẫn người chơi:
+
+- Thu thập linh khí.
+- Mở giao diện nhân vật.
+- Sử dụng chức năng tu luyện.
+- Nhận kinh nghiệm.
+- Xem thanh sinh lực và linh lực.
+
+Nhiệm vụ 4: Chiến đấu
+
+Cho người chơi luyện tập:
+
+- Đánh thường.
+- Combo.
+- Né đòn.
+- Sử dụng kỹ năng.
+- Quản lý thời gian hồi chiêu.
+
+Sử dụng hình nhân và nhóm quái yếu.
+
+Nhiệm vụ 5: Bay bằng phi kiếm
+
+Người chơi nhận phi kiếm đầu tiên.
+
+Hướng dẫn lần lượt:
+
+- Triệu hồi kiếm.
+- Lên kiếm.
+- Bay về phía trước.
+- Rẽ trái và phải.
+- Thay đổi độ cao.
+- Tăng tốc.
+- Bay xuyên vòng sáng.
+- Hạ cánh.
+
+Bối cảnh là một tuyến đường bay qua thác nước, núi cao và biển mây.
+
+Nhiệm vụ 6: Thức tỉnh cánh
+
+Người chơi mở khóa bộ cánh cơ bản.
+
+Hướng dẫn mở cánh, bay, lượn và hạ cánh. Hoạt ảnh phải được tích hợp thực tế.
+
+Nhiệm vụ 7: Dịch chuyển
+
+Hướng dẫn người chơi sử dụng trận pháp, quan sát VFX và dịch chuyển đến vị trí hợp lệ.
+
+Nhiệm vụ 8: Boss đầu tiên
+
+Boss: Hộ Sơn Linh Thú.
+
+- Giai đoạn một dạy né đòn.
+- Giai đoạn hai dạy tránh vùng sát thương.
+- Giai đoạn cuối yêu cầu kết hợp kỹ năng và phản công.
+
+Trận chiến phải dễ tiếp cận nhưng vẫn tạo cảm giác đối đầu boss thực sự.
+
+Nhiệm vụ 9: Khám phá
+
+Hướng dẫn mở bản đồ, đánh dấu địa điểm, thu thập tài nguyên và nhận nhiệm vụ phụ.
+
+Nhiệm vụ 10: Bước vào Vạn Giới
+
+Khi hoàn thành, hiển thị:
+
+“Tân thủ nhập đạo thành công!”
+
+Mở khóa cốt truyện chính, bản đồ thế giới và các hệ thống phát triển nhân vật.
+
+Quy tắc Tutorial
+
+- Hướng dẫn bằng tiếng Việt.
+- Mỗi lần chỉ hướng dẫn một số thao tác cần thiết.
+- Có chỉ dẫn trực quan.
+- Có thể thử lại.
+- Có nút bỏ qua.
+- Lưu tiến trình.
+- Cho phép xem lại trong Trợ Giúp.
+- Không lặp lại hướng dẫn đã hoàn thành khi tải game.
+- Không tạo nút giả hoặc nhiệm vụ không thể hoàn thành.
+
+Tạo các module như TutorialManager, TutorialStep, TutorialUI và TutorialProgressSave.
+
+---
+
+PHẦN XI — TU LUYỆN VÀ PHÁT TRIỂN NHÂN VẬT
+
+Xây dựng hệ thống cảnh giới nguyên bản, có nhiều bậc phát triển.
+
+Người chơi có thể:
+
+- Tích lũy kinh nghiệm.
+- Thu thập linh thạch.
+- Học công pháp.
+- Nâng cấp kỹ năng.
+- Luyện đan.
+- Chế tạo pháp bảo.
+- Cường hóa phi kiếm.
+- Mở khóa cánh.
+- Tham gia thử thách đột phá.
+- Đối đầu thiên kiếp.
+- Khám phá bí cảnh.
+- Tìm tài nguyên hiếm.
+
+Đột phá cảnh giới phải mang lại thay đổi đáng kể về gameplay, kỹ năng, ngoại hình năng lượng hoặc khả năng khám phá.
+
+Không bắt người chơi lặp lại cùng một nhiệm vụ vô tận để tiếp tục cốt truyện.
+
+---
+
+PHẦN XII — NHIỆM VỤ VÀ NỘI DUNG CHỐNG NHÀM CHÁN
+
+Bổ sung:
+
+- Cốt truyện chính.
+- Nhiệm vụ phụ có nội dung.
+- Nhiệm vụ săn tiền thưởng.
+- Bí cảnh.
+- Kho báu.
+- Câu đố môi trường.
+- Rương bí mật.
+- Sự kiện ngẫu nhiên.
+- Sự kiện thế giới.
+- Săn boss hiếm.
+- NPC có câu chuyện riêng.
+- Chế tạo trang bị.
+- Luyện đan.
+- Thu thập vật liệu.
+- Thử thách bay.
+- Đấu trường.
+- Thành tựu khám phá.
+- Bộ sưu tập phi kiếm và cánh.
+- Khu vực ẩn.
+- Nhiệm vụ mở khóa linh thú.
+
+Mỗi nhiệm vụ phải có mục tiêu, phần thưởng và lý do để người chơi quan tâm.
+
+Tránh nhiệm vụ lặp lại quá nhiều, thời gian chờ vô lý và cơ chế ép mua vật phẩm.
+
+---
+
+PHẦN XIII — AI VÀ MÔI TRƯỜNG SỐNG
+
+Quái vật cần có các trạng thái:
+
+- Tuần tra.
+- Phát hiện người chơi.
+- Truy đuổi.
+- Tấn công.
+- Né tránh.
+- Bảo vệ lãnh thổ.
+- Quay về khu vực ban đầu.
+
+Quái bay phải có khả năng chiến đấu trên không khi thiết kế yêu cầu.
+
+NPC cần có đối thoại, hoạt ảnh tương tác và phản hồi nhiệm vụ.
+
+Môi trường phải có các chuyển động nhỏ như cây lay, cờ bay, nước chảy, sương di chuyển và sinh vật hoạt động. Những chi tiết này giúp thế giới không có cảm giác chết hoặc chỉ là mô hình tĩnh.
+
+---
+
+PHẦN XIV — GIAO DIỆN ANDROID VÀ PC
+
+Thiết kế các giao diện:
+
+- Màn hình bắt đầu.
+- Tạo nhân vật.
+- HUD.
+- Bản đồ.
+- Túi đồ.
+- Trang bị.
+- Kỹ năng.
+- Tu luyện.
+- Nhiệm vụ.
+- Phi kiếm.
+- Cánh.
+- Linh thú.
+- Thiết lập.
+- Lưu và tải game.
+
+Android sử dụng joystick và nút cảm ứng có thể tùy chỉnh.
+
+PC sử dụng bàn phím, chuột và tay cầm nếu được hỗ trợ.
+
+Giao diện phải rõ ràng, đẹp, nhất quán và không che khuất gameplay.
+
+---
+
+PHẦN XV — ÂM THANH VÀ NHẠC NỀN
+
+Tạo âm thanh riêng cho:
+
+- Từng khu vực.
+- Từng loại vũ khí.
+- Kỹ năng.
+- Phi kiếm.
+- Cánh.
+- Dịch chuyển.
+- Đột phá cảnh giới.
+- Boss xuất hiện.
+- Boss chuyển giai đoạn.
+- Boss bị đánh bại.
+
+Nhạc nền thay đổi theo hoàn cảnh: khám phá, chiến đấu, boss, bí cảnh và các khoảnh khắc cốt truyện.
+
+Âm thanh phải đồng bộ với VFX và hoạt ảnh. Không sử dụng âm thanh duy nhất cho mọi kỹ năng.
+
+---
+
+PHẦN XVI — TỐI ƯU HÓA HIỆU NĂNG
+
+Đồ họa siêu đẹp phải đi cùng hiệu năng có thể kiểm chứng.
+
+Tạo các mức:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+Tối ưu:
+
+- LOD.
+- Culling.
+- Streaming tài nguyên.
+- Texture streaming.
+- Object pooling.
+- Giới hạn hạt VFX.
+- Chất lượng bóng.
+- Khoảng cách hiển thị.
+- Chất lượng phản chiếu.
+- Mật độ thực vật.
+- Tải khu vực theo khoảng cách.
+- Giảm hiệu ứng khi thiết bị quá tải.
+
+Đặt mục tiêu hiệu năng dựa trên thiết bị thực tế. Không khẳng định game chạy 60 FPS trên mọi điện thoại nếu chưa đo kiểm.
+
+Trên Android, ưu tiên độ ổn định, nhiệt độ và mức tiêu thụ pin. Trên PC, cho phép thiết bị mạnh tận dụng chất lượng hình ảnh cao hơn.
+
+Khi giảm chất lượng đồ họa, gameplay và hiệu ứng quan trọng vẫn phải rõ ràng.
+
+---
+
+PHẦN XVII — LƯU GAME VÀ KIỂM SOÁT LỖI
+
+Lưu các dữ liệu cần thiết:
+
+- Nhân vật.
+- Cảnh giới.
+- Trang bị.
+- Kỹ năng.
+- Nhiệm vụ.
+- Điểm dịch chuyển.
+- Vật phẩm.
+- Tiến trình Tutorial.
+- Cài đặt điều khiển.
+- Cấu hình đồ họa.
+
+Có cơ chế xử lý lỗi lưu và tải, tránh mất tiến trình khi game bị đóng bất thường.
+
+Nếu hỗ trợ đồng bộ Android và PC, phải thiết kế hệ thống đồng bộ phù hợp, bảo vệ dữ liệu và giải quyết xung đột lưu.
+
+---
+
+PHẦN XVIII — CẤU TRÚC MÃ NGUỒN
+
+Tổ chức dự án thành các module độc lập:
+
+- PlayerController.
+- CameraSystem.
+- FlightController.
+- FlyingSwordSystem.
+- WingSystem.
+- MountSystem.
+- TeleportSystem.
+- CombatSystem.
+- SkillSystem.
+- VFXManager.
+- BossAI.
+- EnemyAI.
+- QuestSystem.
+- TutorialManager.
+- CultivationSystem.
+- InventorySystem.
+- WorldStreamingSystem.
+- MapSystem.
+- SaveLoadSystem.
+- MobileInputSystem.
+- PCInputSystem.
+- AudioManager.
+- SettingsManager.
+
+Có thể thay đổi cấu trúc theo engine nhưng phải giữ nguyên tính mô-đun và khả năng bảo trì.
+
+Mỗi module cần:
+
+- Mã nguồn cần thiết.
+- Đường dẫn tệp.
+- Phụ thuộc.
+- Hướng dẫn tích hợp.
+- Hướng dẫn kiểm thử.
+- Xử lý lỗi.
+- Tiêu chí nghiệm thu.
+
+Không sử dụng hàm giả cho tính năng quan trọng rồi tuyên bố tính năng đã hoàn thành.
+
+---
+
+PHẦN XIX — LỘ TRÌNH TẠO GAME THẬT
+
+Không cố tạo toàn bộ thế giới khổng lồ trong một lần rồi để lại dự án không thể chạy.
+
+Giai đoạn 1: Prototype
+
+Tạo:
+
+- Một nhân vật điều khiển được.
+- Một khu vực 3D.
+- Một loại phi kiếm.
+- Một bộ cánh.
+- Một kỹ năng chiến đấu.
+- Một hiệu ứng dịch chuyển.
+- Một nhóm quái.
+- Một boss.
+- Hệ thống lưu cơ bản.
+
+Giai đoạn 2: Vertical Slice chất lượng cao
+
+Hoàn thiện một khu vực mẫu có:
+
+- Đồ họa chất lượng cao.
+- Núi, mây, thác nước và công trình.
+- Bay bằng phi kiếm.
+- Bay bằng cánh.
+- Dịch chuyển.
+- Nhiệm vụ Tutorial.
+- Chiến đấu.
+- Boss nhiều giai đoạn.
+- Phần thưởng.
+- Âm thanh.
+- UI Android và PC.
+
+Khu vực mẫu phải có thể chơi từ đầu đến cuối trước khi mở rộng.
+
+Giai đoạn 3: Mở rộng
+
+Bổ sung từng khu vực, boss, công pháp, nhiệm vụ, cánh và phi kiếm.
+
+Mỗi tính năng mới phải được tích hợp và kiểm thử trước khi tiếp tục.
+
+Giai đoạn 4: Hoàn thiện
+
+- Sửa lỗi.
+- Tối ưu đồ họa.
+- Kiểm tra hiệu năng.
+- Cân bằng gameplay.
+- Hoàn thiện Tutorial.
+- Kiểm tra lưu game.
+- Kiểm tra điều khiển Android và PC.
+- Tạo bản build thực tế.
+
+---
+
+PHẦN XX — TIÊU CHÍ NGHIỆM THU CUỐI CÙNG
+
+Game chỉ được coi là đạt yêu cầu khi:
+
+1. Khởi động được và vào được gameplay.
+2. Nhân vật di chuyển và chiến đấu thực tế.
+3. Phi kiếm có thể điều khiển để bay.
+4. Cánh có hoạt ảnh thực tế.
+5. Dịch chuyển hoạt động đúng.
+6. VFX được tích hợp trong gameplay.
+7. Boss có AI và cơ chế chiến đấu riêng.
+8. Tutorial có thể hoàn thành từ đầu đến cuối.
+9. Bản đồ có nội dung khám phá.
+10. Nhiệm vụ và phần thưởng hoạt động.
+11. Lưu và tải tiến trình thành công.
+12. Giao diện Android và PC phù hợp.
+13. Các mức đồ họa có tác dụng thật.
+14. Không có lỗi nghiêm trọng chặn tiến trình.
+15. Dự án có hướng dẫn biên dịch và chạy.
+
+Không tuyên bố hoàn thành nếu chưa kiểm tra.
+
+Nếu môi trường phát triển không thể tạo mô hình 3D, hoạt ảnh hoặc build game trực tiếp, hãy nêu rõ giới hạn. Cung cấp mã nguồn, cấu trúc dự án, tài nguyên cần thiết và các bước tái tạo thực tế. Chỉ cung cấp liên kết tải xuống khi tệp thực sự tồn tại.
+
+---
+
+CHỈ THỊ CUỐI CÙNG
+
+Hãy phát triển CỬU THIÊN TU TIÊN: VẠN GIỚI CHINH ĐỒ như một game tu tiên 3D thế giới mở có định hướng hình ảnh cao cấp.
+
+Ưu tiên cao nhất:
+
+ĐỒ HỌA SIÊU ĐẸP — THẾ GIỚI KHỔNG LỒ — VFX HOÀNH TRÁNG — HOẠT ẢNH MƯỢT — BAY TỰ DO — BOSS ĐỈNH CAO — GAMEPLAY KHÔNG NHÀM CHÁN.
+
+Hãy tạo ra những cảnh quan khiến người chơi muốn bay đến tận chân trời, những trận boss khiến người chơi phải vận dụng kỹ năng và những hiệu ứng tu tiên có chất lượng hình ảnh ấn tượng.
+
+Không tạo một sản phẩm chỉ đẹp trong ảnh chụp. Phải ưu tiên một game có thể chơi, có thể kiểm thử, có cấu trúc rõ ràng và có khả năng mở rộng.
+
+BẮT ĐẦU BẰNG VIỆC CHỌN ENGINE, TẠO CẤU TRÚC DỰ ÁN VÀ XÂY DỰNG VERTICAL SLICE ĐẦU TIÊN NGAY BÂY GIỜ.
